@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-auto';
+import adapter from '@sveltejs/adapter-static';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -7,10 +7,20 @@ const config = {
 		runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true)
 	},
 	kit: {
-		// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
-		// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
-		// See https://svelte.dev/docs/kit/adapters for more information about adapters.
-		adapter: adapter()
+		// Static export for GitHub Pages — there's no server-rendered route in
+		// this app, everything fetches from /static at runtime.
+		adapter: adapter({
+			pages: 'build',
+			assets: 'build',
+			fallback: undefined,
+			strict: true
+		}),
+		// GitHub Pages serves project sites from /<repo-name>/, not the domain
+		// root. The deploy workflow sets BASE_PATH; it's empty for local dev
+		// and preview so `npm run dev` still serves from /.
+		paths: {
+			base: process.env.BASE_PATH ?? ''
+		}
 	}
 };
 
