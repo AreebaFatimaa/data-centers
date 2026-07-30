@@ -27,7 +27,6 @@ All existing data centers appear blue, and all projected data centers appear pin
 - A tiled Web Mercator basemap replaces the fixed-resolution Albers image, so roads, counties, and place names load progressively at every zoom level, and zooming is continuous instead of stopping at "state."
 - Existing and projected sites each cluster into numbered bubbles. `clusterProperties` aggregates sums (`totalSqft`, `totalMw`, `totalWater`) as the index builds, so a cluster's tooltip reads real figures — "14 projected campuses · 540 MW · 609 M gal/yr" — not just a count. This is the piece the original IM3 map doesn't have.
 - Clicking a cluster zooms to exactly the level where it breaks apart (`getClusterExpansionZoom`), so density itself becomes the thing you explore.
-- The hillshade — previously baked into the Albers projection as a static image — is now a live `hillshade` layer over Mapbox terrain-DEM tiles, tuned to the same night-map neon palette. It now sharpens as you zoom instead of pixelating.
 - Tradeoff: at the county level, a supercluster bubble in a place like Loudoun County shows existing and projected sites as separate cluster stacks rather than one blended count, so the map is read as "today vs. projected side by side" rather than a single merged total.
 
 ## Features (per assignment rubric)
