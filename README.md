@@ -2,7 +2,7 @@
 
 An explorable map of existing and IM3-projected U.S. data centers, built with SvelteKit, Mapbox GL JS, and D3.
 
-_Data Visualization with Jared Whalen — Class of 2026, CJS Data Journalism — Areeba Fatima — Week 3/4_
+_Data Visualization with Jared Whalen — Class of 2026, CJS Data Journalism — Week 3/4_
 
 All existing data centers appear blue, and all projected data centers appear pink. Dense areas group into numbered clusters — click one to zoom in until it breaks apart. Projections come from the IM3 Open Source Data Center Atlas, which sites up to 1,870 new data centers across the contiguous U.S. by 2035 under its highest-growth scenario. Click on a state, or use the panel, to zoom in and explore.
 
